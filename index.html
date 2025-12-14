@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Roblox Key System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  background:#0f0f0f;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding-top:40px;
+}
+.box {
+  background:#1a1a1a;
+  padding:20px;
+  border-radius:10px;
+  width:90%;
+  max-width:300px;
+  margin:auto;
+}
+button {
+  background:#4caf50;
+  border:none;
+  padding:10px;
+  width:100%;
+  color:white;
+  border-radius:5px;
+  font-size:16px;
+}
+#key {
+  margin-top:15px;
+  word-break:break-all;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h2>Roblox Key System</h2>
+  <p>Tap the button to generate key</p>
+  <button onclick="genKey()">Get Key</button>
+  <div id="key"></div>
+</div>
+
+<script>
+function genKey() {
+  let key = "KEY-" + Math.random().toString(36).substr(2, 10).toUpperCase();
+  document.getElementById("key").innerHTML =
+    "<b>Your Key:</b><br>" + key;
+}
+</script>
+</body>
+</html>

@@ -4,80 +4,73 @@
 <meta charset="UTF-8">
 <title>Roblox Key System</title>
 <style>
-body {
-    background: #0f0f0f;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding-top: 50px;
-}
-.box {
-    background: #1a1a1a;
-    width: 320px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 10px;
-}
-button {
-    background: #4caf50;
-    border: none;
-    padding: 10px;
-    color: white;
-    width: 100%;
-    border-radius: 5px;
-    cursor: pointer;
-}
-.key {
-    background: black;
-    padding: 10px;
-    margin-top: 10px;
-    word-break: break-all;
-}
+    body {
+        background: #0f0f0f;
+        font-family: Arial, sans-serif;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .box {
+        background: #151515;
+        padding: 25px;
+        border-radius: 10px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    button {
+        background: #2ecc71;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    .key {
+        margin-top: 15px;
+        padding: 10px;
+        background: #000;
+        border-radius: 6px;
+        word-break: break-all;
+        font-size: 14px;
+    }
 </style>
 </head>
+
 <body>
 
 <div class="box">
     <h2>🔑 Roblox Key System</h2>
-    <p>Your key is valid for 24 hours</p>
+    <p>Your key is valid for <b>24 hours</b></p>
+
     <button onclick="generateKey()">Generate Key</button>
-    <div class="key" id="keyBox">---</div>
+
+    <div class="key" id="key">Your key will appear here</div>
 </div>
 
 <script>
-function getUserId() {
-    const params = new URLSearchParams(window.location.search);
-    return params.get("userid");
-}
-
 function generateKey() {
-    const userId = getUserId();
-    if (!userId) {
+    const params = new URLSearchParams(window.location.search);
+    const userid = params.get("userid");
+
+    if (!userid) {
         alert("Missing UserId!");
         return;
     }
 
-    const now = Date.now();
-    const saved = localStorage.getItem("keyData");
+    const now = Math.floor(Date.now() / 1000); // seconds
+    const expire = now + 86400; // 24 hours
 
-    if (saved) {
-        const data = JSON.parse(saved);
-        if (data.userId === userId && now - data.time < 86400000) {
-            document.getElementById("keyBox").innerText = data.key;
-            return;
-        }
-    }
+    const random = Math.random().toString(36).substring(2, 7).toUpperCase();
+    const key = "JC-" + userid + "-" + expire + "-" + random;
 
-    const key = "KEY-" + userId + "-" + Math.random().toString(36).substr(2, 8).toUpperCase();
-
-    const data = {
-        key: key,
-        userId: userId,
-        time: now
-    };
-
-    localStorage.setItem("keyData", JSON.stringify(data));
-    document.getElementById("keyBox").innerText = key;
+    document.getElementById("key").innerText = key;
 }
 </script>
 
